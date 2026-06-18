@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversário ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        html,
+        body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 28px 16px;
+            background: linear-gradient(135deg, #ffd6e8 0%, #f6c6f3 35%, #d9c6fb 70%, #c9b8fb 100%);
+            position: relative;
+        }
+
+        /* ESTRELINHAS */
+
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: #fffdf2;
+            border-radius: 50%;
+            box-shadow: 0 0 6px 1px rgba(255, 255, 255, .9);
+            animation: blink 2.5s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: .25;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* GATINHOS FLUTUANTES */
+
+        .cats {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .cat {
+            position: absolute;
+            font-size: 1.6rem;
+            opacity: .85;
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 2px 4px rgba(150, 80, 150, .25));
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-4deg);
+            }
+
+            50% {
+                transform: translateY(-18px) rotate(4deg);
+            }
+        }
+
+        /* CONFETE */
+
+        .confetti {
+            position: fixed;
+            top: -20px;
+            width: 9px;
+            height: 9px;
+            opacity: .85;
+            animation: fall linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-10vh) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(110vh) rotate(720deg);
+            }
+        }
+
+        /* TÍTULO */
+
+        h1 {
+            color: #8a3b73;
+            text-align: center;
+            font-size: clamp(1.3rem, 6.5vw, 1.9rem);
+            line-height: 1.3;
+            max-width: 100%;
+            margin-bottom: 6px;
+            overflow-wrap: break-word;
+            word-break: break-word;
+            hyphens: auto;
+            text-shadow: 0 0 10px rgba(255, 255, 255, .8);
+            animation: glow 2.4s infinite alternate;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 6px rgba(255, 255, 255, .6);
+            }
+
+            to {
+                text-shadow: 0 0 14px rgba(255, 182, 230, .95);
+            }
+        }
+
+        .hint {
+            color: #7a4a78;
+            text-align: center;
+            font-size: .9rem;
+            margin-bottom: 22px;
+            position: relative;
+            z-index: 2;
+            opacity: .85;
+        }
+
+        /* GIF */
+
+        .gif {
+            width: min(170px, 42vw);
+            margin-bottom: 18px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, .6);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ENVELOPE + CARTA */
+
+        .container {
+            position: relative;
+            width: 300px;
+            z-index: 2;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 190px;
+            cursor: pointer;
+        }
+
+        .base {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(160deg, #ff9fc6, #ff7aa8);
+            border-radius: 0 0 18px 18px;
+            box-shadow: 0 10px 25px rgba(216, 80, 150, .35);
+        }
+
+        .left {
+            position: absolute;
+            border-top: 95px solid transparent;
+            border-bottom: 95px solid transparent;
+            border-left: 150px solid #ffaecf;
+        }
+
+        .right {
+            position: absolute;
+            right: 0;
+            border-top: 95px solid transparent;
+            border-bottom: 95px solid transparent;
+            border-right: 150px solid #ffaecf;
+        }
+
+        .top {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 104px solid #ff8fc0;
+            transform-origin: top;
+            transition: transform 1s cubic-bezier(.6, .1, .25, 1);
+            z-index: 5;
+        }
+
+        .container.open .top {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .seal {
+            position: absolute;
+            top: 74px;
+            left: 50%;
+            transform: translate(-50%, 0);
+            font-size: 1.8rem;
+            z-index: 6;
+            animation: pulse 1.4s infinite;
+            transition: opacity .4s ease;
+        }
+
+        .container.open .seal {
+            opacity: 0;
+        }
+
+        .tap-label {
+            width: 100%;
+            text-align: center;
+            color: #7a4a78;
+            font-size: .85rem;
+            margin-top: 10px;
+            opacity: .8;
+            transition: opacity .4s ease;
+        }
+
+        .container.open .tap-label {
+            opacity: 0;
+        }
+
+        /* CARTA */
+
+        .letter-wrapper {
+            width: 100%;
+            padding: 0 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+            height: 0;
+            transition: height .8s cubic-bezier(.2, .8, .3, 1);
+        }
+
+        .letter {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 14px;
+            background: #fffaf6;
+            border-radius: 14px;
+            padding: 20px 18px;
+            text-align: center;
+            color: #c4427e;
+            font-size: .9rem;
+            line-height: 1.55;
+
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity .6s ease .15s, transform .6s ease .15s;
+
+            box-shadow: 0 10px 30px rgba(120, 40, 90, .25);
+        }
+
+        .container.open .letter {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .letter h2 {
+            margin-bottom: 12px;
+            color: #d6428f;
+        }
+
+        .letter p {
+            margin-bottom: 10px;
+        }
+
+        .heart {
+            font-size: 25px;
+            margin-top: 6px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        /* RESPONSIVO MOBILE */
+
+        @media(max-width:340px) {
+
+            .gif {
+                width: 130px;
+            }
+
+            .container {
+                width: 260px;
+            }
+
+            .envelope {
+                height: 165px;
+            }
+
+            .left,
+            .right {
+                border-top-width: 82px;
+                border-bottom-width: 82px;
+            }
+
+            .left {
+                border-left-width: 130px;
+            }
+
+            .right {
+                border-right-width: 130px;
+            }
+
+            .top {
+                border-left-width: 130px;
+                border-right-width: 130px;
+                border-top-width: 90px;
+            }
+
+            .seal {
+                top: 64px;
+                font-size: 1.5rem;
+            }
+
+            .letter-wrapper {
+                padding: 0 16px;
+            }
+
+            .letter {
+                font-size: .85rem;
+                padding: 16px 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stars"></div>
+    <div class="cats"></div>
+
+    <h1>🎉 Feliz Aniversário Meu Amor 🎉</h1>
+    <p class="hint">toque no envelope para abrir a carta</p>
+
+    <img class="gif" src="baixados (15).jpeg" alt="gatinho-aniversario">
+
+    <div class="container" id="container">
+
+        <div class="envelope" id="envelope">
+            <div class="base"></div>
+            <div class="left"></div>
+            <div class="right"></div>
+            <div class="top"></div>
+            <div class="seal">💌</div>
+        </div>
+
+
+        <div class="letter-wrapper" id="letterWrapper">
+            <div class="letter" id="letter">
+                <h2>❤️ Para Você ❤️</h2>
+                <p>Feliz aniversário, meu amor.</p>
+                <p>Hoje é um dia muito especial porque é o dia da pessoa que faz meus dias mais felizes.</p>
+                <p>Você foi a melhor coisa que me aconteceu este ano.</p>
+                <p>Que você realize todos os seus sonhos, continue sorrindo desse jeito lindo e nunca esqueça o
+                    quanto é importante para mim.</p>
+                <p>Espero que tudo dê certo na sua vida, que Deus abençoe seus passos e que você seja muito
+                    próspera, sempre com muita saúde.</p>
+                <p>Eu te amo muitoooo ❤️, e sou muito feliz por ter você na minha vida.</p>
+                <div class="heart">❤️</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+
+        /* ESTRELINHAS */
+
+        const starsBox = document.querySelector(".stars");
+        for (let i = 0; i < 90; i++) {
+            let star = document.createElement("div");
+            star.classList.add("star");
+
+            let size = Math.random() * 3 + 1.5;
+            star.style.width = size + "px";
+            star.style.height = size + "px";
+            star.style.left = Math.random() * 100 + "%";
+            star.style.top = Math.random() * 100 + "%";
+            star.style.animationDelay = Math.random() * 3 + "s";
+
+            starsBox.appendChild(star);
+        }
+
+        /* GATINHOS FLUTUANTES */
+
+        const catEmojis = ["🐱", "🐈", "🐈‍⬛", "😻"];
+        const catsBox = document.querySelector(".cats");
+        for (let i = 0; i < 10; i++) {
+            let cat = document.createElement("div");
+            cat.classList.add("cat");
+            cat.textContent = catEmojis[Math.floor(Math.random() * catEmojis.length)];
+
+            cat.style.left = Math.random() * 92 + "%";
+            cat.style.top = Math.random() * 90 + "%";
+            cat.style.fontSize = (Math.random() * 1.2 + 1.2) + "rem";
+            cat.style.animationDuration = (Math.random() * 3 + 5) + "s";
+            cat.style.animationDelay = Math.random() * 4 + "s";
+
+            catsBox.appendChild(cat);
+        }
+
+        /* CONFETES */
+
+        for (let i = 0; i < 60; i++) {
+            let confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+
+            confetti.style.left = Math.random() * 100 + "%";
+            confetti.style.background = `hsl(${Math.random() * 360},100%,70%)`;
+            confetti.style.animationDuration = (Math.random() * 4 + 4) + "s";
+            confetti.style.animationDelay = Math.random() * 5 + "s";
+
+            document.body.appendChild(confetti);
+        }
+
+        /* ABRIR A CARTA AO CLICAR */
+
+        const container = document.getElementById("container");
+        const envelope = document.getElementById("envelope");
+        const letterWrapper = document.getElementById("letterWrapper");
+        const letter = document.getElementById("letter");
+
+        envelope.addEventListener("click", () => {
+            const isOpen = container.classList.contains("open");
+
+            if (!isOpen) {
+                // expande o wrapper exatamente até a altura real da carta,
+                // empurrando o restante da página (permite rolar se necessário)
+                const targetHeight = letter.offsetHeight + 14 + 24;
+                letterWrapper.style.height = targetHeight + "px";
+            } else {
+                letterWrapper.style.height = "0px";
+            }
+
+            container.classList.toggle("open");
+        });
+
+    </script>
+
+</body>
+
+</html>
